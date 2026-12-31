@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: busy_beaver_small_values
+  description: Unified Lean 4 formalization of the exact Busy Beaver shift values BB(2) = 6 (Radó 1962) and BB(3) = 21 (Lin–Radó 1965).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - cs.CC
+  msc2020:
+  - 03D10
+sources:
+- title: On Non-Computable Functions
+  authors:
+  - Tibor Radó
+  location: Bell System Technical Journal 41(3), pp. 877-884 (1962), doi:10.1002/j.1538-7305.1962.tb00480.x
+  type: paper
+  relationship: formalizes
+  note: 'Introduces the Busy Beaver function and establishes small values including the 2-state, 2-symbol case. Target theorems in this unified bundle: BusyBeaver.BB_2, BusyBeaver.BB_3.'
+- title: Computer Studies of Turing Machine Problems
+  authors:
+  - Shen Lin
+  - Tibor Radó
+  location: Journal of the ACM 12(2), pp. 196-212 (1965), doi:10.1145/321264.321270
+  type: paper
+  relationship: formalizes
+  note: Establishes the exact 3-state, 2-symbol Busy Beaver values including the maximum shift count BB(3) = 21.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BusyBeaver.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Wikipedia/BusyBeaver.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: BusyBeaver.BB_2, BusyBeaver.BB_3.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Wikipedia/BusyBeaver.lean
+  relationship: adapts
+  note: Adapted all 2 target statements from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/dumbjack/busy-beaver-two-lean/tree/2a23b147e69c8710c4634986bc2a84acaff94a80
+  relationship: supersedes
+  note: Consolidated into unified repository busy-beaver-small-values-lean.
+- id: https://github.com/dumbjack/busy-beaver-three-lean/tree/3788448fddd27ec265bed6753f910c68fc9e0c1a
+  relationship: supersedes
+  note: Consolidated into unified repository busy-beaver-small-values-lean.
+status:
+  scope: Unified Lean 4 formalization of 2 theorems from google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BusyBeaver.lean); 0 sorry in Solution, while Challenge.lean intentionally retains sorry placeholders for comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean compilation, axiom checks, and upstream alignment checks. No independent human review of the mathematical proofs is claimed.
+alignment:
+  namespace: BusyBeaver
+  statements:
+  - name: BB_2
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/BusyBeaver.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: BB_3
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/BusyBeaver.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
